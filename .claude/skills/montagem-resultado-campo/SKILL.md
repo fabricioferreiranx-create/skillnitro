@@ -109,3 +109,6 @@ Com faixa de detalhe: usar `photo_h` 752, `details.h` 170 (tiles 936x340), `comp
 - Troca de céu com horizonte irregular: achar o horizonte POR COLUNA (primeira linha com 12 linhas seguidas "não céu", onde não-céu = B < max(R,G) − 3), suavizar com mediana de ±40 colunas e usar como máscara (borda borrada ~2 px). Nuvens pela luminância: base = percentil 35 do céu, nuvem = percentil 99. Aplicar só em fotos de céu cinza/nublado; foto que já tem céu azul recebe apenas nitidez (unsharp raio 2, 110%) + contraste 1,05.
 
 - Troca de céu com árvores no horizonte: tratar como "não céu" também tudo que é escuro (L < 135) e usar o horizonte bruto por coluna (sem mediana), senão copas de árvores viram céu. Para o azul combinar com uma foto de céu claro: gradiente (95,152,228)→(178,212,243), base de nuvem no percentil 25.
+
+- Divisão reta entre as fotos: `"flat": true` no spec (duas fotos de mesma altura, vão de 12px, sem diagonal); recortar em 952:434 com a mata/horizonte a ~28-30% da altura. O usuário pediu reta para o quadro de Canarana 3 dias; a diagonal continua sendo o padrão dos demais.
+- Foto "brilhosa" (reflexo/realce nas folhas, verde saturado demais): comprimir realces (acima de L=165 subtrair 45-50% do excesso), saturação 0,93-1,04, sem brilho extra e nitidez mais fraca (unsharp 80%, limiar 3).

@@ -18,6 +18,7 @@ spec.json:
   "details": {"photo_a":"<id>","photo_b":"<id>","label_a":"...","label_b":"...","alt_a":"...","alt_b":"...","h":190},  # (opcional) faixa de fotos de detalhe (936x380); reduz número do topo e espaços
   "compact_rows": true,                # (opcional) faixas de produto mais baixas (use com 2 benefícios por produto)
   "tight": true,                       # (opcional) número do topo 130px e espaços 18px (último recurso)
+  "flat": true,                       # (opcional) divisão reta entre as fotos (sem diagonal); recortar as fotos em 952:434
   "products": [ {"name":"Revita","tag":"","dose":"1 L/ha","img":"<id>","img_h":172,"alt":"...","benefits":["...","...","..."]} ]
 }
 Fotos: layout stacked -> foto A com proporção 952:500 e foto B 952:480 (horizonte ~25-40% da altura);
@@ -65,6 +66,20 @@ def photos(s):
 <div style="position: absolute; left: 412px; top: 0; width: 540px; height: 880px; clip-path: polygon(25.9% 0, 100% 0, 100% 100%, 14.8% 100%)">
 {im(s["photo_b"], s["alt_b"])}
 <div style="{LAB}right: 28px; bottom: 28px; background: {{{{accent}}}}; color: #052E1B">{s["label_b"]}</div>
+</div>
+</div>'''
+    if s.get("flat"):
+        # divisão reta (horizontal): duas fotos de mesma altura separadas por um vão de 12px
+        H = round(880 * s.get("photo_h", 880) / 880)
+        h2 = (H - 12) // 2
+        return f'''<div style="position: relative; height: {H}px; flex: none; background: #052E1B">
+<div style="position: absolute; left: 0; top: 0; width: 952px; height: {h2}px; overflow: hidden">
+<img src="/_blob/{s["photo_a"]}" alt="{s["alt_a"]}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="{LAB}left: 28px; top: 28px; background: #F4FAF1; color: #052E1B">{s["label_a"]}</div>
+</div>
+<div style="position: absolute; left: 0; top: {h2 + 12}px; width: 952px; height: {h2}px; overflow: hidden">
+<img src="/_blob/{s["photo_b"]}" alt="{s["alt_b"]}" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="{LAB}left: 28px; bottom: 28px; background: {{{{accent}}}}; color: #052E1B">{s["label_b"]}</div>
 </div>
 </div>'''
     k = s.get("photo_h", 880) / 880
