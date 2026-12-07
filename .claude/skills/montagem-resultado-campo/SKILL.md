@@ -112,3 +112,6 @@ Com faixa de detalhe: usar `photo_h` 752, `details.h` 170 (tiles 936x340), `comp
 
 - Divisão reta entre as fotos: `"flat": true` no spec (duas fotos de mesma altura, vão de 12px, sem diagonal); recortar em 952:434 com a mata/horizonte a ~28-30% da altura. O usuário pediu reta para o quadro de Canarana 3 dias; a diagonal continua sendo o padrão dos demais.
 - Foto "brilhosa" (reflexo/realce nas folhas, verde saturado demais): comprimir realces (acima de L=165 subtrair 45-50% do excesso), saturação 0,93-1,04, sem brilho extra e nitidez mais fraca (unsharp 80%, limiar 3).
+
+- Fotos originais do iPhone com extensão `.DNG` costumam ser JPEG/MPO de verdade (confira com `file`): abrem direto no PIL (use `ImageOps.exif_transpose`, `Image.MAX_IMAGE_PIXELS=None`). Trabalhar numa versão de ~2268 px de largura (máscara de céu calculada em 720x1280 e ampliada) e só no fim reduzir para 1904 px de largura: nitidez real, sem perda por ampliação. Se o arquivo for DNG raw de verdade, instalar `rawpy` (pip) ou usar `dcraw`.
+- Pedido "aproximar o depois": recortar ~89% da largura (x de 5,5% a 94,4%) com a mata a ~20% da altura do recorte; em fotos de alta resolução não perde qualidade.
