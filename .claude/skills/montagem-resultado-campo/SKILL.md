@@ -115,3 +115,5 @@ Com faixa de detalhe: usar `photo_h` 752, `details.h` 170 (tiles 936x340), `comp
 
 - Fotos originais do iPhone com extensão `.DNG` costumam ser JPEG/MPO de verdade (confira com `file`): abrem direto no PIL (use `ImageOps.exif_transpose`, `Image.MAX_IMAGE_PIXELS=None`). Trabalhar numa versão de ~2268 px de largura (máscara de céu calculada em 720x1280 e ampliada) e só no fim reduzir para 1904 px de largura: nitidez real, sem perda por ampliação. Se o arquivo for DNG raw de verdade, instalar `rawpy` (pip) ou usar `dcraw`.
 - Pedido "aproximar o depois": recortar ~89% da largura (x de 5,5% a 94,4%) com a mata a ~20% da altura do recorte; em fotos de alta resolução não perde qualidade.
+
+- Mostrar as "ruas" da soja (linhas de plantio/palhada) na foto do antes: com `flat: true`, usar `flat_top: 540` (foto de cima 952x540, a de baixo 952x328). A foto de cima mostra do início da mata (~12% da altura do recorte) até a lavoura mais próxima; a de baixo vira uma faixa com mata + lavoura (recorte ~89% da largura, mata a ~20% da altura).
