@@ -117,3 +117,5 @@ Com faixa de detalhe: usar `photo_h` 752, `details.h` 170 (tiles 936x340), `comp
 - Pedido "aproximar o depois": recortar ~89% da largura (x de 5,5% a 94,4%) com a mata a ~20% da altura do recorte; em fotos de alta resolução não perde qualidade.
 
 - Mostrar as "ruas" da soja (linhas de plantio/palhada) na foto do antes: com `flat: true`, usar `flat_top: 540` (foto de cima 952x540, a de baixo 952x328). A foto de cima mostra do início da mata (~12% da altura do recorte) até a lavoura mais próxima; a de baixo vira uma faixa com mata + lavoura (recorte ~89% da largura, mata a ~20% da altura).
+
+- **Regra: foto igual à original por padrão.** Só aplicar nitidez, redução de brilho, correção de branco ou troca de céu quando o usuário pedir naquele quadro. No quadro Canarana 3 dias o usuário rejeitou os efeitos ("está mais branca que a original"): lá as fotos são apenas recortadas e reduzidas (Lanczos), sem nenhum ajuste, e a média de cor do recorte bate com a da original. Sempre dizer quais efeitos foram aplicados.
